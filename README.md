@@ -1,90 +1,32 @@
-# k6 Performance Testing Project
+k6 Performance Testing Project
 
-This project demonstrates performance, load, and stress testing using **k6**, focused on a public REST API.  
-It was created as a **QA portfolio project**, showcasing real-world test scenarios, data-driven testing, and performance analysis.
+This project showcases performance and load testing using k6 with a public REST API.
+It was built as a QA portfolio project, focusing on realistic scenarios, data-driven testing,
+and performance validation.
 
----
+Technologies Used
+- k6
+- JavaScript (ES6)
+- CSV and JSON
+- Git and GitHub
 
-## 🚀 Technologies Used
+Test Scenarios
+- User Registration: load test simulating concurrent user creation via /user/register/
+- Login (Data-Driven): authentication testing using users stored in a CSV file via /auth/token/login/
+- Search and Listing: performance testing for listing and fetching resources via /public/crocodiles
 
-- **k6** – Load and performance testing tool
-- **JavaScript (ES6)**
-- **CSV & JSON** – External test data
-- **Git & GitHub**
+All scenarios validate status codes, response time (P95), and error rates using k6 thresholds.
 
----
-
-## 📌 Project Overview
-
-The project covers three main performance test scenarios:
-
-### 1️⃣ User Registration Load Test
-Simulates multiple users registering concurrently.
-
-- Endpoint tested: `/user/register/`
-- Generates random users dynamically
-- Validates HTTP status `201`
-- Measures response time and error rate
-
-**File:** `register.js`
-
----
-
-### 2️⃣ Login Performance Test (Data-Driven)
-Tests authentication using previously registered users stored in a CSV file.
-
-- Endpoint tested: `/auth/token/login/`
-- Reads users from `usuarios.csv`
-- Random user selection per iteration
-- Validates:
-  - Successful login (`200`)
-  - Token generation
-- Uses realistic ramp-up and ramp-down stages
-
-**File:** `login.js`
-
----
-
-### 3️⃣ Search & Listing Load Test
-Simulates heavy traffic for listing and fetching resources.
-
-- Endpoint tested:
-  - `/public/crocodiles`
-  - `/public/crocodiles/{id}`
-- Uses **multiple scenarios**:
-  - Constant arrival rate (list)
-  - Per-VU iterations (search)
-- Designed to validate API stability under load
-
-**File:** `busca.js`
-
----
-
-## 📊 Test Strategy
-
-- Load testing
-- Performance benchmarking
-- Error rate validation
-- Response time thresholds (P95)
-- Concurrent scenario execution
-
-All tests include **thresholds** to automatically fail when performance requirements are not met.
-
----
-
-## 📁 Project Structure
+Project Structure
 
 K6PROJECT/
 ├── data/
-│   ├── crocodiles.json      # Sample API data
-│   └── usuarios.csv         # Users used for login tests
-│
+│   ├── crocodiles.json
+│   └── usuarios.csv
 ├── scenarios/
-│   ├── login.users.js       # Login load test using CSV users
-│   └── search.crocodiles.js # Search and listing performance tests
-│
+│   ├── login.users.js
+│   └── search.crocodiles.js
 ├── setup/
-│   └── register.users.js   # User registration script
-│
+│   └── register.users.js
 ├── .gitignore
 └── README.md
